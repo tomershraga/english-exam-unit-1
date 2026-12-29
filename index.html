@@ -458,7 +458,6 @@ function checkSentence(raw,{scene,word}={}){
  let tk=s.toLowerCase().replace(/there's/g,'there is').replace(/ice cream/g,'ice-cream').replace(/\b(he|she|it|that)'s\b/g,'$1 is').replace(/\b(they|we|you)'re\b/g,'$1 are').replace(/\bi'm\b/g,'i am').replace(/[^a-z0-9' ,-]/g,' ').replace(/^in the (picture|park|station|classroom|class|sky|sea),?\s+(?=\S+ )/,'').replace(/^(every day|today|on [a-z]+days?),?\s+/,'').replace(/^there are about /,'there are ').replace(/,/g,' ').split(/\s+/).filter(Boolean);
  if(tk.length<3)bad('המשפט קצר מדי. משפט שלם צריך נושא, פועל ועוד פרט.',.6);
  const first=s.match(/[A-Za-z]/);if(first&&first[0]!==first[0].toUpperCase())bad('משפט מתחיל באות גדולה.',.12);
- if(!/[.!?]$/.test(s))bad('חסרה נקודה בסוף המשפט.',.12);
  if(/(^|\s)i(\s|'|$)/.test(s.replace(/^i/,'I')))bad(`המילה ${E('I')} נכתבת תמיד באות גדולה.`,.1);
  if(tk[0]==='their'&&/^(is|are|isn't|aren't)$/.test(tk[1]||'')){bad(`כותבים ${E('There')} ולא ${E('Their')} כשמתכוונים ל״יש״.`,.25);tk[0]='there'}
  // spelling
@@ -520,7 +519,7 @@ function checkShort(raw,sq){
  const s=raw.trim().replace(/’/g,"'"),low=s.toLowerCase();if(!s)return{pts:0,issues:[{t:'לא נכתבה תשובה.'}],empty:1};
  const c=sq[1].filter(r=>r.test(low)).length/sq[1].length;if(!c)return{pts:0,issues:[{t:'התשובה לא מתאימה לטקסט.'}]};
  const issues=[];let p=c;if(c<1)issues.push({t:'חסר חלק מהתשובה.'});
- if(s.split(/\s+/).length<3){p-=.2;issues.push({t:'כדאי לענות במשפט שלם.'})}else if(!/^[^a-zA-Z]*[A-Z]/.test(s)||!/[.!]$/.test(s)){p-=.1;issues.push({t:'משפט מתחיל באות גדולה ונגמר בנקודה.'})}
+ if(s.split(/\s+/).length<3){p-=.2;issues.push({t:'כדאי לענות במשפט שלם.'})}else if(!/^[^a-zA-Z]*[A-Z]/.test(s)){p-=.1;issues.push({t:'משפט מתחיל באות גדולה.'})}
  return{pts:Math.max(0,p),issues};
 }
 /* ===== HELPERS ===== */
@@ -680,7 +679,7 @@ const checkPic=(vals,sc)=>{const seen=[];const rs=vals.map(v=>{const n=norm(v),r
 function picture(k){
  const sc=SCENES[k],st=['There is a','There are two','The boy has','The girl','The woman is','The man is'];
  pEl.innerHTML=`<div class="row" style="margin-bottom:14px"><button class="btn line" id="bk">חזרה לתרגול</button></div><h2>${sc.he}</h2><div class="pic">${sc.svg}</div>
- <p class="fb tip">כותבים 5 משפטים שלמים. כדאי לכתוב לפחות משפט אחד עם ${E('There is')}, אחד עם ${E('There are')} ואחד עם פועל כמו ${E('plays')}. אות גדולה בהתחלה, נקודה בסוף.</p>
+ <p class="fb tip">כותבים 5 משפטים שלמים. כדאי לכתוב לפחות משפט אחד עם ${E('There is')}, אחד עם ${E('There are')} ואחד עם פועל כמו ${E('plays')}. לא לשכוח אות גדולה בהתחלה.</p>
  <h3>התחלות של משפטים</h3><div class="bank">${st.map(x=>`<button data-st="${x}">${x} …</button>`).join('')}</div><h3>מילים מהתמונה</h3><div class="bank">${sc.words.map(w=>`<button data-say="${w.replace('-',' ')}" data-lang="en">${w.replace('-',' ')}</button>`).join('')}</div>
  ${lines('pp')}<div class="row"><button class="btn" id="ck">בדיקת המשפטים</button><button class="btn line" id="ex">משפטים לדוגמה</button></div><div id="sum" aria-live="polite"></div>`;
  $('#bk').onclick=pHome;let cur=$('#pp0');$$('.sline input',pEl).forEach(x=>x.onfocus=()=>cur=x);
